@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Bot Virus v2 · Pipeline</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./snapshot.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><img src="./mark.svg" width="36" height="36" alt="">Bot Virus v2<span>SN61</span></div>
+  <nav aria-label="Dashboard"><a href="#overview" id="overview" aria-current="page"><i data-i="grid"></i>Overview</a><a href="#activity" id="activity"><i data-i="pulse"></i>Activity</a></nav>
+  <div class="sync"><span id="stamp"></span><button class="square" id="refresh" title="Refresh published snapshot" aria-label="Refresh published snapshot"><i data-i="refresh"></i></button></div>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1>Pipeline overview</h1><button class="outline" id="export"><i data-i="download"></i>Export CSV</button></div>
+  <section class="banner" aria-label="Version totals">
+    <svg id="waves" aria-hidden="true" viewBox="0 0 520 150" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ink"><stop stop-color="#adfc70" stop-opacity="0"/><stop offset=".4" stop-color="#b0fd69"/><stop offset=".75" stop-color="#d2ff8e"/><stop offset="1" stop-color="#92ed55"/></linearGradient>
+      </defs>
+    </svg>
+    <div id="totals"></div>
+  </section>
+  <section id="workflow" aria-label="Review stages">
+    <div class="section-title"><h2>Review stages</h2><span id="workload"></span></div>
+    <div id="stages"></div>
+  </section>
+  <section class="panel" id="records" aria-label="Version records">
+    <div class="tools">
+      <h2 id="recordsTitle">Versions</h2><span id="count" class="count"></span>
+      <div class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search versions" aria-label="Search versions"></div>
+      <div class="select"><i data-i="filter"></i><select id="filter" aria-label="Filter records"></select><i data-i="down"></i></div>
+    </div>
+    <div id="results"></div>
+    <div class="pagination"><span id="showing"></span><div id="pages"></div></div>
+  </section>
+  <footer>Bot Virus v2 <span> / </span> Subnet 61 <span id="footnote">Owner-reported results · All times UTC</span></footer>
+  <noscript>Enable JavaScript to view the published records.</noscript>
+</main>
+<dialog id="details" aria-label="Version details"><div id="detailContent"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
