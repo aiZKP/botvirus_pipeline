@@ -38,6 +38,13 @@ const categories=[
  ['Ready','Ready','Ready','#c3a1ff'],['Pass','Passed','Passed','#baf77a'],['Fail','Failed','Failed','#ff8876']
 ];
 const stageIds=stageList.map(s=>s[0]);
+const reviewCheckpoint = {
+  Design: 'Record the exact file set, lint result, and revision under review.',
+  Fast_Test: 'Record basic form behavior, one negative case, and the result shown by the page.',
+  Mid_Test: 'Record viewport, slow response, and error-handling checks on local fixtures.',
+  Score_Test: 'Record the source and date of any official result for this revision.',
+  Hard_Test: 'Record startup, resource pressure, interruption, and cleanup checks.'
+};
 const human=s=>s.replaceAll('_',' ');
 const options=entries=>entries.map(([val,label])=>`<option value="${val}">${human(label)}</option>`).join('');
 $('#filter').innerHTML=options(categories)+options([['blocked','Blocked'],['reviewing','In review'],['queued','Queued']])+`<optgroup label="Stages">${options(stageIds.map(id=>[id,id]))}</optgroup>`;
@@ -76,7 +83,10 @@ function render(){
  const filter=$('#filter').value;
  $('#stamp').textContent='Updated '+format(data.updatedAt)+' UTC';
  $('#totals').innerHTML=categories.map(([key,,label,color])=>`<button class="metric ${key===filter?'on':''}" data-key="${key}" aria-pressed="${key===filter}"><span>${color?`<i class="dot" style="--color:${color}"></i>`:''}${label}</span><b>${count(key)}</b></button>`).join('');
- $('#workload').innerHTML=icon('users',16)+'3 reviewers';
+ $('#workload').innerHTML=icon('users',16)+'3 assigned roles';
+ const checkpoint=$('#stageCheckpoint');
+ checkpoint.textContent=reviewCheckpoint[filter]||'';
+ checkpoint.hidden=!checkpoint.textContent;
  $('#stages').innerHTML=stageList.map(([id,who,symbol,tone,tint],i)=>`<button data-key="${id}" class="stage ${filter===id?'chosen':''}" aria-pressed="${filter===id}" style="--tone:${tone};--tint:${tint}">
  <span class="stage-top"><span class="stage-name"><i>${icon(symbol,18)}</i>${human(id)}</span><span class="step">0${i+1}</span></span>
  <span class="card-bottom"><b>${count(id)}</b>${who}</span>${i<4?`<i class="next">${icon('arrow',13)}</i>`:''}</button>`).join('');

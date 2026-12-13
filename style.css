@@ -23,6 +23,7 @@ nav a:hover,nav a[aria-current]{color:var(--text)}nav a[aria-current]::after{con
 .metric b{display:block;margin-top:12px;font-size:36px;font-weight:560;letter-spacing:-1.25px}
 .metric.on b,.metric:hover b{color:#c0fa6e}.metric:focus-visible{outline-offset:-3px}.dot{width:8px;height:8px;border-radius:50%;background:var(--color,#8ba3ff)}
 .section-title{margin:29px 0 14px}#workload{color:var(--dim);gap:7px;font-size:13px}
+#stageCheckpoint{margin:12px 0 0;color:var(--dim);font-size:13px}
 #stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
 .stage,.panel{background:white;border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:14px}
 .stage{padding:18px 18px 15px;position:relative;text-align:left;transition:border-color .15s,box-shadow .15s}
