@@ -39,11 +39,11 @@ const categories=[
 ];
 const stageIds=stageList.map(s=>s[0]);
 const reviewCheckpoint = {
-  Design: 'Record the exact file set, lint result, and revision under review.',
-  Fast_Test: 'Record basic form behavior, one negative case, and the result shown by the page.',
-  Mid_Test: 'Record viewport, slow response, and error-handling checks on local fixtures.',
-  Score_Test: 'Record the source and date of any official result for this revision.',
-  Hard_Test: 'Record startup, resource pressure, interruption, and cleanup checks.'
+  Design: 'Verify both files, lint, launch and result rules. Similarity limit 0.50; aim for 0.40.',
+  Fast_Test: '11 required pages and 2 fixtures. Confirm native Submit and the server result within 60 seconds. Report extra cases.',
+  Mid_Test: '30 required pages plus repeats. Successful runs may take up to 80 seconds. Run and report the other cases.',
+  Score_Test: 'Review similarity and recorded behavior: 18–90 WPM and at least 40 pointer moves. Keep official results separate.',
+  Hard_Test: 'Verify production runs, resource pressure, interruption, cleanup and quiet builds. Normal successful runs must finish within 60 seconds.'
 };
 const human=s=>s.replaceAll('_',' ');
 const options=entries=>entries.map(([val,label])=>`<option value="${val}">${human(label)}</option>`).join('');
